@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kit Labels</title>
+  <link rel="stylesheet" href="button.css">
+  <style>
+    body { margin: 0; color: #123044; background: #f1f5f7; font: 16px/1.5 system-ui, sans-serif; }
+    main { box-sizing: border-box; max-width: 900px; margin: 8vh auto; padding: 32px; background: #fff; border: 1px solid #d6e0e5; border-radius: 12px; }
+    h1 { margin: 0 0 8px; line-height: 1.2; }
+    .note { color: #445865; font-size: 14px; }
+    @media (max-width: 940px) { main { margin: 24px 16px; padding: 24px; } }
+  </style>
+  <script defer src="pdf-lib.min.js"></script>
+  <script defer src="converter.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Kit Labels</h1>
+    <p>Select one or more original shop-floor Excel reports.</p>
+    <div class="klb-widget">
+      <button type="button" class="klb-button" disabled>Upload Excel</button>
+      <button type="button" class="klb-excel-button" disabled>Download Excel Version</button>
+      <button type="button" class="klb-pdf-button" disabled>Open PDF Version</button>
+      <button type="button" class="klb-label-button" disabled>Labels</button>
+      <button type="button" class="klb-kit-pages-button" disabled>Kit Dividers</button>
+      <input class="klb-file" type="file" accept=".xlsx,.xlsm,.xls" multiple hidden>
+      <p class="klb-status" role="status" aria-live="polite" hidden></p>
+      <a class="klb-download" hidden>Download optimized workbook</a>
+      <noscript>Enable JavaScript to optimize Excel files.</noscript>
+    </div>
+    <p class="note">The Labels button sends label data to Labelary and requires internet access.</p>
+  </main>
+  <script>
+    const status = document.querySelector('.klb-status');
+    new MutationObserver(() => { status.hidden = !status.textContent; })
+      .observe(status, { childList: true, characterData: true, subtree: true });
+  </script>
+</body>
+</html>
